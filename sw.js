@@ -1,5 +1,5 @@
 /* newest version when online; the saved copy when offline or when the network takes over 4 seconds */
-const CACHE='cpp-v2',SHELL=['./','manifest.webmanifest','icon.svg','icon-192.png'];
+const CACHE='cpp-v3',SHELL=['./','manifest.webmanifest','icon.svg','icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cpp-v')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,page=r.mode==='navigate';if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
